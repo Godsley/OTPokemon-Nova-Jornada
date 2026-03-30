@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTPokemon: Nova Jornada!</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ HERO ═══════ -->
+  <header class="hero">
+    <div class="pokeball-bg"></div>
+    <div class="stars" id="stars"></div>
+
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="pokeball-icon">&#9711;</span> OTPokemon
+      </div>
+      <ul class="nav-links">
+        <li><a href="#roleta">Roleta</a></li>
+        <li><a href="#tierlist">Tier List</a></li>
+        <li><a href="#regras">Regras</a></li>
+        <li><a href="#serie">Série</a></li>
+      </ul>
+      <button class="btn-reset-journey" id="btnResetAll">
+        <i class="fas fa-rotate-left"></i> Resetar Jornada
+      </button>
+    </nav>
+
+    <div class="hero-content">
+      <p class="hero-tag">&#9733; Nuzlocke Original &#9733;</p>
+      <h1 class="hero-title">OTPokemon<br/><span>Nova Jornada!</span></h1>
+      <p class="hero-subtitle">Uma jornada do zero, sem ajuda,<br/>onde cada escolha importa.</p>
+      <div class="hero-btns">
+        <a href="#roleta" class="btn-primary"><i class="fas fa-dice"></i> Girar a Roleta</a>
+        <a href="#serie" class="btn-secondary"><i class="fab fa-youtube"></i> Ver a Série</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint"><i class="fas fa-chevron-down"></i></div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ ROLETA ═══════ -->
+  <section class="section" id="roleta">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Sorteio do Inicial</span>
+        <h2 class="section-title">&#127922; Escolha seus candidatos</h2>
+        <p class="section-desc">Selecione <strong>1 Pokémon de cada tipo</strong>. Os 3 escolhidos entram no sorteio e apenas 1 será seu inicial!</p>
+      </div>
+
+      <!-- ── PASSO 1: grade de seleção ── -->
+      <div class="selection-area" id="selectionArea">
+
+        <div class="sel-group">
+          <div class="sel-group-header fire">&#128293; Fogo — escolha 1</div>
+          <div class="sel-pool" id="poolFogo" data-type="fogo"></div>
+        </div>
+
+        <div class="sel-group">
+          <div class="sel-group-header water">&#128167; Água — escolha 1</div>
+          <div class="sel-pool" id="poolAgua" data-type="agua"></div>
+        </div>
+
+        <div class="sel-group">
+          <div class="sel-group-header grass">&#127807; Planta — escolha 1</div>
+          <div class="sel-pool" id="poolPlanta" data-type="planta"></div>
+        </div>
+
+      </div>
+
+      <!-- ── PASSO 2: os 3 candidatos + botão sortear ── -->
+      <div class="candidates-area hidden" id="candidatesArea">
+        <h3 class="candidates-title">Seus 3 candidatos</h3>
+        <div class="candidates-row" id="candidatesRow"></div>
+        <div class="roleta-controls">
+          <button class="btn-spin" id="btnSpin">
+            <span class="spin-icon"><i class="fas fa-dice-d20"></i></span>
+            <span>Sortear entre os 3!</span>
+          </button>
+          <p class="spin-hint">A sorte vai decidir quem é o seu inicial</p>
+        </div>
+      </div>
+
+      <!-- ── PASSO 3: inicial sorteado ── -->
+      <div class="chosen-display hidden" id="chosenDisplay">
+        <div class="chosen-inner">
+          <p class="chosen-label">&#9733; Seu inicial foi sorteado! &#9733;</p>
+          <img id="chosenImg" src="" alt="" />
+          <p id="chosenName" class="chosen-name"></p>
+          <button class="btn-reroll" id="btnReroll">
+            <i class="fas fa-rotate"></i> Refazer seleção
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ TIER LIST ═══════ -->
+  <section class="section section-dark" id="tierlist">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Passo 2</span>
+        <h2 class="section-title">&#127942; Tier List</h2>
+        <p class="section-desc">Arraste os Pokémon para classificá-los como quiser. Seu ranking é salvo automaticamente!</p>
+      </div>
+
+      <div class="tier-controls">
+        <button class="btn-tier-reset" id="btnResetTier"><i class="fas fa-trash-can"></i> Resetar Tier List</button>
+      </div>
+
+      <div class="tier-container" id="tierContainer">
+        <!-- Tiers gerados via JS -->
+      </div>
+
+      <div class="unranked-area">
+        <h3 class="unranked-title"><i class="fas fa-inbox"></i> Não classificados</h3>
+        <div class="unranked-pool" id="unrankedPool" data-tier="unranked">
+          <!-- Pokémon carregados via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ REGRAS ═══════ -->
+  <section class="section" id="regras">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">O Código</span>
+        <h2 class="section-title">&#128220; Regras da Série</h2>
+        <p class="section-desc">Cada jornada tem suas leis. Aqui estão as que guiam esta.</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-icon fire">&#127922;</div>
+          <h3>Sorteio do Inicial</h3>
+          <p>Sortear entre 3 Pokémon — 1 de cada tipo (Fogo, Água, Planta) — para escolher como inicial.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon water">&#128683;</div>
+          <h3>Sem Donações</h3>
+          <p>Você não pode receber doações de nenhuma espécie. Tudo deve ser conquistado por conta própria.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon grass">&#129309;</div>
+          <h3>Sem Ajuda Externa</h3>
+          <p>Proibido receber ajuda com Pokébolas, recursos, presentes, Pokémon ou qualquer item. Zero assistência.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon fire">&#127916;</div>
+          <h3>Registro Obrigatório</h3>
+          <p>No início, tudo deve ser registrado. Com o avanço da série, gravar apenas grandes compras e vendas de recursos.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon water">&#128683;</div>
+          <h3>Sem Comprar Pokémon</h3>
+          <p>Proibido comprar Pokémon — salvo exceções de quests ou respawns especiais (ex: Gible, Zoroark).</p>
+        </div>
+        <div class="rule-card rule-card-wide">
+          <div class="rule-icon grass">&#127942;</div>
+          <h3>Honra acima de tudo</h3>
+          <p>Cada conquista, cada derrota e cada escolha refletem quem você é como treinador. Jogue com integridade, pois a jornada vale mais que o destino.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ SÉRIE ═══════ -->
+  <section class="section section-dark" id="serie">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Assista</span>
+        <h2 class="section-title"><i class="fab fa-youtube" style="color:#ff0000"></i> A Série</h2>
+        <p class="section-desc">Acompanhe cada episódio da jornada em tempo real, diretamente no YouTube.</p>
+      </div>
+
+      <div class="video-wrapper">
+        <div class="video-frame">
+          <!-- Substitua o ID do vídeo/playlist aqui -->
+          <iframe
+            id="youtubeEmbed"
+            src="https://www.youtube.com/embed/videoseries?list=PLbpi6ZahtOH6Ar_3GPy3workX9Jm8Ary3"
+            title="OTPokemon Nova Jornada"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-info">
+          <h3>Nova Jornada — Episódio em Alta</h3>
+          <p>Siga a série completa sem cortes, do início ao fim. Cada decisão importa, cada batalha é real.</p>
+          <a href="https://www.youtube.com/@Pokeneto" target="_blank" class="btn-primary btn-yt">
+            <i class="fab fa-youtube"></i> Acompanhar a Série
+          </a>
+          <div class="video-stats">
+            <span><i class="fas fa-film"></i> Nova temporada</span>
+            <span><i class="fas fa-fire"></i> Hard Mode On</span>
+            <span><i class="fas fa-skull"></i> Zero mortes até agora</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-logo">OTPokemon</p>
+      <p class="footer-tagline">Uma jornada do zero, sem ajuda, onde cada escolha importa.</p>
+      <p class="footer-copy">Feito com &#9829; &bull; Dados via <a href="https://pokeapi.co" target="_blank">PokéAPI</a></p>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
